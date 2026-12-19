@@ -10,7 +10,19 @@ body {
   background: linear-gradient(180deg, #dffffd 0%, #cd7f32 48%, #4d5d53 100%);
 }
 
+body::before {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.5'/%3E%3C/svg%3E");
+  content: "";
+  opacity: 0.14;
+  pointer-events: none;
+}
+
 .home {
+  position: relative;
+  z-index: 1;
   width: min(100% - 2rem, 760px);
   min-height: 100vh;
   margin: 0 auto;
