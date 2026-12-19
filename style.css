@@ -58,16 +58,12 @@ body {
   width: 72px;
   height: 72px;
   object-fit: contain;
-  padding: 0.65rem;
-  border-radius: 18px;
-  background: rgb(255 255 255 / 55%);
-  transition: transform 160ms ease, background 160ms ease;
+  transition: transform 160ms ease;
 }
 
 .icon-link:hover img,
 .icon-link:focus-visible img {
   transform: translateY(-4px);
-  background: rgb(255 255 255 / 85%);
 }
 
 .visually-hidden {
