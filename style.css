@@ -64,6 +64,8 @@ body::before {
   color: inherit;
   text-decoration: none;
   font-size: 0.95rem;
+  font-weight: 700;
+  text-transform: lowercase;
 }
 
 .icon-link img {
