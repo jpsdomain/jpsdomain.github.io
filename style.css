@@ -37,13 +37,13 @@ body::before {
 .music-button {
   display: grid;
   place-items: center;
-  width: 72px;
+  width: 112px;
   height: 72px;
   margin: 1.25rem 0;
   padding: 0;
   color: #fff;
   background-color: #b8263b;
-  background-image: url("assets/plaid-red-heart.jpg");
+  background-image: url("assets/download%20(5).png");
   background-position: center;
   background-size: cover;
   border: 0;
