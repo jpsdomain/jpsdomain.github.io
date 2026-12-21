@@ -34,6 +34,49 @@ body::before {
   text-align: center;
 }
 
+.music-button {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  margin: 1.25rem 0;
+  padding: 0;
+  color: #fff;
+  background-color: #b8263b;
+  background-image: url("assets/plaid-red-heart.jpg");
+  background-position: center;
+  background-size: cover;
+  border: 0;
+  border-radius: 8px;
+  box-shadow: 0 8px 20px rgb(40 30 55 / 24%);
+  cursor: pointer;
+  transition: transform 160ms ease;
+}
+
+.music-button:hover {
+  transform: translateY(-3px);
+}
+
+.music-button:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+.music-button svg {
+  width: 32px;
+  height: 32px;
+  filter: drop-shadow(0 1px 2px rgb(0 0 0 / 55%));
+}
+
+.pause-icon,
+.music-button.is-playing .play-icon {
+  display: none;
+}
+
+.music-button.is-playing .pause-icon {
+  display: block;
+}
+
 .business-card {
   display: block;
   width: min(100%, 560px);
@@ -45,7 +88,7 @@ body::before {
 }
 
 .updated {
-  margin: 1.25rem 0 2rem;
+  margin: 0 0 2rem;
   font-size: 0.95rem;
 }
 

@@ -16,11 +16,20 @@
       alt="jpsdomain business card"
     >
 
-<audio controls preload="metadata">
-  <source src="my-audio.mp3" type="audio/mpeg">
-  Your browser does not support audio playback.
-</audio>
-    
+    <button class="music-button" type="button" aria-label="Play selection music" aria-pressed="false">
+      <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M8 5.8v12.4a1 1 0 0 0 1.5.86l10-6.2a1 1 0 0 0 0-1.72l-10-6.2A1 1 0 0 0 8 5.8Z" fill="currentColor"/>
+      </svg>
+      <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M7 5h4v14H7zM15 5h4v14h-4z" fill="currentColor"/>
+      </svg>
+    </button>
+    <span class="visually-hidden" id="music-status" aria-live="polite"></span>
+    <audio id="selection-music" preload="metadata">
+      <source src="my-audio.mp3" type="audio/mpeg">
+      Your browser does not support audio playback.
+    </audio>
+
     <p class="updated">Last updated: November 26, 2026</p>
 
     <nav class="icon-links" aria-label="Explore the site">
@@ -42,5 +51,34 @@
       </a>
     </nav>
   </main>
+  <script>
+    const musicButton = document.querySelector(".music-button");
+    const selectionMusic = document.querySelector("#selection-music");
+    const musicStatus = document.querySelector("#music-status");
+
+    function updateMusicButton(isPlaying) {
+      musicButton.classList.toggle("is-playing", isPlaying);
+      musicButton.setAttribute("aria-pressed", String(isPlaying));
+      musicButton.setAttribute("aria-label", isPlaying ? "Pause selection music" : "Play selection music");
+    }
+
+    musicButton.addEventListener("click", () => {
+      if (selectionMusic.paused) {
+        selectionMusic.play().catch((error) => {
+          musicStatus.textContent = "Unable to play the selection music.";
+          console.error("Unable to play the selection music.", error);
+        });
+      } else {
+        selectionMusic.pause();
+      }
+    });
+
+    selectionMusic.addEventListener("play", () => {
+      musicStatus.textContent = "";
+      updateMusicButton(true);
+    });
+    selectionMusic.addEventListener("pause", () => updateMusicButton(false));
+    selectionMusic.addEventListener("ended", () => updateMusicButton(false));
+  </script>
 </body>
 </html>
