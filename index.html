@@ -16,14 +16,18 @@
       alt="jpsdomain business card"
     >
 
-    <button class="music-button" type="button" aria-label="Play selection music" aria-pressed="false">
-      <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M8 5.8v12.4a1 1 0 0 0 1.5.86l10-6.2a1 1 0 0 0 0-1.72l-10-6.2A1 1 0 0 0 8 5.8Z" fill="currentColor"/>
-      </svg>
-      <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M7 5h4v14H7zM15 5h4v14h-4z" fill="currentColor"/>
-      </svg>
-    </button>
+    <div class="music-player">
+      <button class="music-button" type="button" aria-label="Play selection music" aria-pressed="false">
+        <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M8 5.8v12.4a1 1 0 0 0 1.5.86l10-6.2a1 1 0 0 0 0-1.72l-10-6.2A1 1 0 0 0 8 5.8Z" fill="currentColor"/>
+        </svg>
+        <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 5h4v14H7zM15 5h4v14h-4z" fill="currentColor"/>
+        </svg>
+      </button>
+      <input class="music-progress" type="range" min="0" max="0" value="0" aria-label="Seek selection music" disabled>
+      <span class="music-time" aria-label="Playback time">--:-- / --:--</span>
+    </div>
     <span class="visually-hidden" id="music-status" aria-live="polite"></span>
     <audio id="selection-music" preload="metadata">
       <source src="my-audio.mp3" type="audio/mpeg">
@@ -55,6 +59,26 @@
     const musicButton = document.querySelector(".music-button");
     const selectionMusic = document.querySelector("#selection-music");
     const musicStatus = document.querySelector("#music-status");
+    const musicProgress = document.querySelector(".music-progress");
+    const musicTime = document.querySelector(".music-time");
+
+    function formatTime(seconds) {
+      if (!Number.isFinite(seconds)) return "--:--";
+      const minutes = Math.floor(seconds / 60);
+      const remainingSeconds = Math.floor(seconds % 60);
+      return `${minutes}:${String(remainingSeconds).padStart(2, "0")}`;
+    }
+
+    function updateProgress() {
+      const duration = selectionMusic.duration;
+      const currentTime = selectionMusic.currentTime;
+      musicProgress.max = Number.isFinite(duration) ? duration : 0;
+      musicProgress.value = Number.isFinite(duration) ? currentTime : 0;
+      const progress = Number.isFinite(duration) && duration > 0 ? (currentTime / duration) * 100 : 0;
+      musicProgress.style.setProperty("--progress", `${progress}%`);
+      musicProgress.setAttribute("aria-valuetext", `${formatTime(currentTime)} of ${formatTime(duration)}`);
+      musicTime.textContent = `${formatTime(currentTime)} / ${formatTime(duration)}`;
+    }
 
     function updateMusicButton(isPlaying) {
       musicButton.classList.toggle("is-playing", isPlaying);
@@ -73,6 +97,16 @@
       }
     });
 
+    musicProgress.addEventListener("input", () => {
+      selectionMusic.currentTime = Number(musicProgress.value);
+    });
+
+    selectionMusic.addEventListener("loadedmetadata", () => {
+      musicProgress.disabled = false;
+      updateProgress();
+    });
+    selectionMusic.addEventListener("durationchange", updateProgress);
+    selectionMusic.addEventListener("timeupdate", updateProgress);
     selectionMusic.addEventListener("play", () => {
       musicStatus.textContent = "";
       updateMusicButton(true);
