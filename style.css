@@ -38,7 +38,7 @@ body::before {
   position: relative;
   display: grid;
   place-items: center;
-  width: 112px;
+  width: min(100%, 560px);
   height: 72px;
   margin: 1.25rem 0;
   padding: 0;
@@ -57,7 +57,7 @@ body::before {
   top: 50%;
   left: 50%;
   width: 72px;
-  height: 112px;
+  height: min(560px, calc(100vw - 2rem));
   background-color: #b8263b;
   background-image: url("assets/download%20(5).png");
   background-position: center;
